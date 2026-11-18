@@ -14,7 +14,8 @@ services:
       timeout: 3s
       retries: 10
 
-  # HTTPS 演示服务：自签演示证书起步，轮询热加载新版本
+  # HTTPS 演示服务：自签演示证书起步，轮询热加载新版本；
+  # PROXY protocol v1：可信代理网段由管理面 /proxy/rules 维护（共享卷落盘）
   tls:
     build: .
     image: cert-rotate-demo:latest
@@ -25,6 +26,7 @@ services:
       - cert-data:/data/certs
     environment:
       CERT_POLL_INTERVAL: "0.5"
+      PROXY_HEADER_TIMEOUT: "5"
     depends_on:
       mgmt:
         condition: service_healthy

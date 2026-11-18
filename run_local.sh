@@ -21,4 +21,6 @@ TLS_PID=$!
 
 echo "管理接口:  http://127.0.0.1:8000/docs"
 echo "HTTPS 服务: https://127.0.0.1:8443/  (curl -k)"
+echo "代理头演示: 先在 /docs 的 PUT /proxy/rules 加入 127.0.0.0/8，"
+echo "           再运行 python scripts/proxy_demo.py"
 wait
